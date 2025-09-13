@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>計算機</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="display">
+            <input type="text" id="result" readonly>
+        </div>
+
+        <!-- 匯率轉換區域 -->
+        <div class="currency-converter">
+            <div class="converter-header">
+                <button id="toggleConverter" onclick="toggleConverter()">匯率轉換</button>
+            </div>
+            <div id="converterPanel" class="converter-panel hidden">
+                <div class="currency-row">
+                    <select id="fromCurrency">
+                        <option value="TWD">台幣 (TWD)</option>
+                        <option value="USD">美元 (USD)</option>
+                        <option value="JPY">日圓 (JPY)</option>
+                        <option value="EUR">歐元 (EUR)</option>
+                        <option value="GBP">英鎊 (GBP)</option>
+                        <option value="CNY">人民幣 (CNY)</option>
+                        <option value="HKD">港幣 (HKD)</option>
+                    </select>
+                    <input type="number" id="fromAmount" placeholder="輸入金額" oninput="convertCurrency()">
+                </div>
+                <div class="convert-arrow">⇅</div>
+                <div class="currency-row">
+                    <select id="toCurrency">
+                        <option value="USD">美元 (USD)</option>
+                        <option value="TWD">台幣 (TWD)</option>
+                        <option value="JPY">日圓 (JPY)</option>
+                        <option value="EUR">歐元 (EUR)</option>
+                        <option value="GBP">英鎊 (GBP)</option>
+                        <option value="CNY">人民幣 (CNY)</option>
+                        <option value="HKD">港幣 (HKD)</option>
+                    </select>
+                    <input type="number" id="toAmount" readonly>
+                </div>
+                <div class="exchange-rate" id="exchangeRate"></div>
+                <div class="rate-update">
+                    <button id="updateRates" onclick="updateExchangeRates()">更新匯率</button>
+                    <span id="lastUpdate"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button onclick="clearDisplay()" class="clear">C</button>
+            <button onclick="deleteLast()" class="delete">⌫</button>
+            <button onclick="appendToDisplay('/')" class="operator">÷</button>
+            <button onclick="appendToDisplay('*')" class="operator">×</button>
+
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('-')" class="operator">-</button>
+
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('+')" class="operator">+</button>
+
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="calculate()" class="equals" rowspan="2">=</button>
+
+            <button onclick="appendToDisplay('0')" class="zero">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>""
